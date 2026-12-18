@@ -708,6 +708,30 @@ addEventListener("claude:export", e => e.detail.setRows("#list", PRODUK.flatMap(
 
 document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs></svg>');
 render();
+
+/* Auto-scroll pelan sekali di awal supaya pengunjung langsung lihat daftar iPhone.
+   Berhenti kalau pengunjung menyentuh layar / scroll sendiri. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return;
+  let batal = false;
+  const stop = () => { batal = true; };
+  ["touchstart", "wheel", "keydown", "mousedown"].forEach(e => addEventListener(e, stop, {passive:true, once:true}));
+  setTimeout(() => {
+    if (batal || scrollY > 40) return;
+    const kartu = document.querySelector("#list .card");
+    if (!kartu) return;
+    const tujuan = Math.min(kartu.getBoundingClientRect().top + scrollY - 110, document.documentElement.scrollHeight - innerHeight);
+    const awal = scrollY, jarak = tujuan - awal, durasi = 2800, t0 = performance.now();
+    const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+    const langkah = now => {
+      if (batal) return;
+      const t = Math.min(1, (now - t0) / durasi);
+      scrollTo(0, awal + jarak * ease(t));
+      if (t < 1) requestAnimationFrame(langkah);
+    };
+    requestAnimationFrame(langkah);
+  }, 1500);
+})();
 }
 
 // banner KITAR x ALDY: ulang animasi tiap 10 detik
