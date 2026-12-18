@@ -25,8 +25,7 @@
 :root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 :root{--bg:#0e0b22;--card:#1a1830;--line:#33304d}
 html{background:#0b0a1c}
-body{background:transparent;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 60% at 0% 0%,#3a1c5c 0%,transparent 60%),radial-gradient(120% 60% at 100% 35%,#0f3a5c 0%,transparent 60%),radial-gradient(120% 60% at 0% 100%,#3b1530 0%,transparent 60%),linear-gradient(180deg,#14102e 0%,#0b0a1c 100%)}
+body{background:radial-gradient(120% 60% at 0% 0%,#3a1c5c 0%,transparent 60%),radial-gradient(120% 60% at 100% 35%,#0f3a5c 0%,transparent 60%),radial-gradient(120% 60% at 0% 100%,#3b1530 0%,transparent 60%),linear-gradient(180deg,#14102e 0%,#0b0a1c 100%);background-attachment:fixed;min-height:100vh}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -711,39 +710,25 @@ document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style=
 render();
 
 /* Auto-scroll pelan sekali di awal supaya pengunjung langsung lihat daftar iPhone.
-   Digerakkan pakai transform (halus di iPhone), lalu di akhir diganti ke scroll asli.
    Berhenti kalau pengunjung menyentuh layar / scroll sendiri. */
 (() => {
   if (location.hash === "#cek-tiktok") return;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  let batal = false, jalan = false, selesai = null;
-  const stop = () => { batal = true; if (jalan && selesai) selesai(); };
+  let batal = false;
+  const stop = () => { batal = true; };
   ["touchstart", "wheel", "keydown", "mousedown"].forEach(e => addEventListener(e, stop, {passive:true, once:true}));
   setTimeout(() => {
     if (batal || scrollY > 150) return;
     const kartu = document.querySelector("#list .card");
-    const bar = document.querySelector(".bar");
     if (!kartu) return;
     const tujuan = Math.min(kartu.getBoundingClientRect().top + scrollY - 110, document.documentElement.scrollHeight - innerHeight);
-    if (tujuan <= 0) return;
-    const barTop = bar ? bar.getBoundingClientRect().top + scrollY : Infinity;
-    const isi = [...document.body.children].filter(el => !/^(SCRIPT|STYLE)$/.test(el.tagName) && getComputedStyle(el).position !== "fixed");
-    isi.forEach(el => { el.style.willChange = "transform"; });
-    const durasi = 7000, t0 = performance.now();
+    const awal = scrollY, jarak = tujuan - awal, durasi = 7000, t0 = performance.now();
     const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
-    let y = 0;
-    const pasang = y => isi.forEach(el => { el.style.transform = `translate3d(0,${-(el === bar ? Math.min(y, barTop) : y)}px,0)`; });
-    selesai = () => {
-      if (!jalan) return; jalan = false;
-      isi.forEach(el => { el.style.transform = ""; el.style.willChange = ""; });
-      scrollTo(0, Math.round(y));
-    };
-    jalan = true;
     const langkah = now => {
-      if (!jalan) return;
+      if (batal) return;
       const t = Math.min(1, (now - t0) / durasi);
-      y = tujuan * ease(t); pasang(y);
-      if (t < 1) requestAnimationFrame(langkah); else selesai();
+      scrollTo(0, awal + jarak * ease(t));
+      if (t < 1) requestAnimationFrame(langkah);
     };
     requestAnimationFrame(langkah);
   }, 7000);
