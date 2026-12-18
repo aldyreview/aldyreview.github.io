@@ -722,8 +722,8 @@ render();
     const kartu = document.querySelector("#list .card");
     if (!kartu) return;
     const tujuan = Math.min(kartu.getBoundingClientRect().top + scrollY - 110, document.documentElement.scrollHeight - innerHeight);
-    const awal = scrollY, jarak = tujuan - awal, durasi = 2800, t0 = performance.now();
-    const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+    const awal = scrollY, jarak = tujuan - awal, durasi = 7000, t0 = performance.now();
+    const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
     const langkah = now => {
       if (batal) return;
       const t = Math.min(1, (now - t0) / durasi);
@@ -731,7 +731,7 @@ render();
       if (t < 1) requestAnimationFrame(langkah);
     };
     requestAnimationFrame(langkah);
-  }, 10000);
+  }, 3000);
 })();
 }
 
