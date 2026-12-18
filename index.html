@@ -105,6 +105,13 @@ main{padding-block:12px 32px}
 .body h3{font-size:15px}
 .price{margin:1px 0 2px}
 .rate{margin:0 0 6px;font-size:12px}
+.top{display:flex;gap:6px;align-items:flex-start}.ti{flex:1;min-width:0}
+.top .price{flex-direction:column;align-items:flex-start;row-gap:0}
+.top .rate{flex-wrap:wrap;row-gap:0}.top .rate>span{flex-basis:100%}
+.fitur{flex:none;width:112px;list-style:none;margin:2px 0 0;padding:0;font-size:10px;line-height:1.25;color:var(--ink);display:grid;gap:3px}
+.fitur li{display:flex;gap:4px;align-items:flex-start}
+.fitur li::before{content:"✓";flex:none;width:12px;height:12px;border-radius:50%;background:#34c759;color:#fff;font-size:8px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.ubah{margin:5px 0 0;font-size:10.5px;color:var(--mute);line-height:1.2}
 .buy{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:end}
 .buy .btn{min-height:36px;font-size:12.5px;padding:4px 6px}
 .kw{padding-top:0}
@@ -148,9 +155,34 @@ footer p{margin:0 0 8px;max-width:60em}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* kartu: foto + info sejajar, tombol di bawah selebar kartu */
+.card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:10px;padding:8px;align-items:start}
+.card .pic{margin:0;grid-column:1;grid-row:1}
+.card .body{display:contents}
+.card .inf{grid-column:2;grid-row:1;min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.card .buy{grid-column:1/-1;margin-top:8px}
+.card .ubah{grid-column:1/-1;margin:4px 0 0}
+
+/* ===== TEMA NATARU (hapus class nataru di tag body untuk mematikan) ===== */
+.nataru .xmas{display:flex}
+.xmas{display:none;align-items:center;justify-content:center;gap:8px;padding:9px 12px;background:linear-gradient(90deg,#b3001b,#d62839 50%,#0b6e4f);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;text-align:center;position:relative;overflow:hidden}
+.xmas::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);background-size:250% 100%;animation:xshine 4s ease-in-out infinite}
+.xmas span{animation:xbob 2.4s ease-in-out infinite;display:inline-block}
+.xmas span:last-child{animation-delay:1.2s}
+@keyframes xshine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@keyframes xbob{50%{transform:translateY(-2px) rotate(-6deg)}}
+.nataru header{background:radial-gradient(circle at 12% 0,rgba(214,40,57,.10),transparent 45%),radial-gradient(circle at 95% 10%,rgba(11,110,79,.12),transparent 45%),linear-gradient(180deg,light-dark(#fff,#1c1c1e),var(--bg))}
+.nataru .av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #d62839}
+.nataru .chip[aria-pressed=true]{background:#b3001b;border-color:#b3001b;color:#fff}
+.nataru .infolink b{background:#0b6e4f}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.snow i{position:absolute;top:-12px;color:#bcd7f0;text-shadow:0 0 3px rgba(0,0,0,.35);font-style:normal;animation:xfall linear infinite;opacity:.9}
+@keyframes xfall{to{transform:translate3d(var(--dx),105vh,0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.xmas::after,.xmas span{animation:none}}
 </style>
 </head>
-<body>
+<body class="nataru">
 
 <div class="inapp" id="inapp" hidden>
  <div class="arrow" aria-hidden="true">
@@ -161,6 +193,7 @@ footer p{margin:0 0 8px;max-width:60em}
   <p class="is">supaya link Shopee dan Kitar langsung masuk ke aplikasinya.</p>
  </div>
 </div>
+<div class="xmas"><span>🎄</span>Selamat Natal &amp; Tahun Baru 2027<span>✨</span></div>
 <header>
  <div class="wrap">
   <div class="me">
@@ -202,17 +235,41 @@ footer p{margin:0 0 8px;max-width:60em}
  <div id="list"></div>
 <section class="info" id="info" aria-label="Hal yang sering ditanyakan sebelum membeli">
    <h2>Hal yang sering ditanyakan sebelum membeli</h2>
-   <details data-v="exibox">
+   <details>
     <summary>Apa itu iPhone Ex iBox?</summary>
     <p>iPhone yang dulu dijual resmi di Indonesia lewat iBox, lalu dijual kembali sebagai unit second. IMEI-nya sudah terdaftar resmi sejak awal, jadi bisa dipakai dengan semua kartu SIM Indonesia secara permanen.</p>
    </details>
-   <details data-v="exibox">
+   <details>
     <summary>Apa itu iPhone Bea Cukai?</summary>
     <p>iPhone yang dibeli dari luar negeri, lalu IMEI-nya didaftarkan resmi lewat Bea Cukai dengan membayar pajak impor. Setelah terdaftar, sinyal kartu SIM Indonesia bisa dipakai permanen, sama seperti Ex iBox. Bedanya, unit ini bukan dari jalur distributor resmi Indonesia, dan harganya umumnya sekitar Rp500.000 lebih murah dibanding Ex iBox.</p>
    </details>
-   <details data-v="inter">
-    <summary>Apa itu iPhone Inter?</summary>
-    <p>iPhone dari luar negeri yang IMEI-nya belum terdaftar di Indonesia. Harganya paling murah, tapi kartu SIM Indonesia tidak bisa dapat sinyal, jadi umumnya dipakai dengan WiFi saja. Cocok untuk HP kedua, kamera, atau dipakai anak.</p>
+   <details>
+    <summary>Apa itu iPhone Inter? Bedanya Wi-Fi only, simlock, dan unlock?</summary>
+    <p>iPhone Inter adalah iPhone dari luar negeri yang IMEI-nya belum terdaftar di Indonesia. Harganya paling murah, tapi ada beberapa jenis:</p>
+    <ul>
+     <li><b>Inter Wi-Fi only:</b> IMEI tidak terdaftar, jadi kartu SIM Indonesia tidak dapat sinyal. Internet hanya lewat Wi-Fi atau hotspot. Cocok untuk HP kedua, kamera, atau dipakai anak.</li>
+     <li><b>Inter simlock:</b> aslinya terkunci ke operator luar negeri, tapi umumnya sudah dipasang RSIM tanam atau SIM sticker, jadi bisa dipakai dengan semua operator dan kartu SIM. Namun jaringan seluler biasanya hanya muncul sekitar 3 bulan.</li>
+     <li><b>Inter unlock:</b> tidak terkunci operator, jadi bisa langsung dipakai dengan semua kartu SIM tanpa tambahan RSIM. Namun sama seperti simlock, jaringan seluler biasanya hanya muncul sekitar 3 bulan.</li>
+    </ul>
+   </details>
+   <details>
+    <summary>Berapa lama garansinya?</summary>
+    <ul>
+     <li><b>Ex iBox &amp; Bea Cukai di Kitar:</b> garansi toko 1 tahun.</li>
+     <li><b>iPhone Inter:</b> tergantung toko, umumnya hanya 7 atau 30 hari. Cek dulu keterangan garansi di deskripsi produk sebelum checkout.</li>
+    </ul>
+   </details>
+   <details>
+    <summary>Bagaimana kalau mau retur?</summary>
+    <ul>
+     <li>Rekam video unboxing tanpa jeda sejak paket masih tersegel. Video ini jadi bukti utama saat mengajukan retur.</li>
+     <li>Jangan tekan <b>Pesanan Diterima</b> dulu sebelum unit dicek. Kalau ada masalah, ajukan lewat <b>Pengembalian Barang/Dana</b> di Shopee selama masa Garansi Shopee masih berlaku.</li>
+     <li>Retur umumnya diterima kalau unit tidak sesuai deskripsi, rusak, atau ada fungsi yang tidak berjalan. Ketentuan lengkapnya mengikuti deskripsi produk di masing-masing toko.</li>
+    </ul>
+   </details>
+   <details>
+    <summary>Apakah Aldy Review bertanggung jawab atas pembelian?</summary>
+    <p>Tidak. Aldy Review hanya berbagi pengalaman belanja di toko-toko ini. Transaksi, pengiriman, garansi, dan retur sepenuhnya antara kamu dan toko, lewat Shopee atau aplikasi Kitar. Kalau ada kendala, hubungi toko lewat chat atau ajukan komplain di aplikasinya.</p>
    </details>
    <details>
     <summary>Tips sebelum checkout</summary>
@@ -250,6 +307,8 @@ footer p{margin:0 0 8px;max-width:60em}
    ========================================================= */
 const KITAR_APP = "https://kitar.onelink.me/U5pb/Y-AldyJulianto";
 const DISKON_KITAR = "Lebih murah";   // label di pojok tombol Kitar ("" = tidak tampil)
+const FITUR = ["IMEI permanen", "Garansi 1 tahun", "Inspeksi profesional", "100% original"]; // ceklis di bawah foto (khusus Ex iBox / Bea Cukai)
+const FITUR_HTML = `<ul class="fitur">${FITUR.map(f => `<li>${f}</li>`).join("")}</ul>`;
 const POTONGAN_CORET = 1700000;      // harga coret = harga + potongan ini (diskon 1 juta + voucher 700rb di foto). 0 = tanpa harga coret     // label diskon di tombol Kitar ("" = tidak tampil)
 
 // Link media sosial. "CONTOH" = belum diisi (memunculkan pesan)
@@ -372,11 +431,16 @@ function card(p, v){
   return `<article class="card">
    <div class="pic" style="--tint:${esc(p.warna)}33">${pic}</div>
    <div class="body">
+    <div class="inf">
     <span class="tag">${esc(v.nama)}</span>
     <h3>${esc(p.nama)}</h3>
+    <div class="top"><div class="ti">
     ${d.harga ? `<div class="price">${rp(d.harga)}${v.kitar && POTONGAN_CORET ? `<s>${Number(d.harga + POTONGAN_CORET).toLocaleString("id-ID")}</s>` : ""}</div>` : `<div class="price soon">Harga menyusul</div>`}
     ${d.rating ? `<div class="rate">${STAR}<b>${esc(d.rating)}</b>${d.terjual ? `<span>· ${esc(d.terjual)} terjual</span>` : ""}</div>` : ""}
+    </div>${v.kitar ? FITUR_HTML : ""}</div>
+    </div>
     <div class="buy">${btn(d.link,"sp","Cek harga di Shopee","shopee")}${kit}</div>
+    ${d.harga ? `<p class="ubah">*Harga bisa berubah sewaktu-waktu</p>` : ""}
    </div></article>`;
 }
 
@@ -436,6 +500,21 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
   const c = document.getElementById("collab");
   if (c && c.offsetParent) c.replaceWith(c.cloneNode(true));
 }, 10000);
+
+// tema Nataru: salju turun
+if (document.body.classList.contains("nataru") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const sn = document.createElement("div"); sn.className = "snow"; sn.setAttribute("aria-hidden","true");
+  for (let k = 0; k < 18; k++) {
+    const f = document.createElement("i"); f.textContent = k % 3 ? "•" : "❄";
+    f.style.left = (Math.random()*100) + "%";
+    f.style.fontSize = (6 + Math.random()*8) + "px";
+    f.style.animationDuration = (7 + Math.random()*8) + "s";
+    f.style.animationDelay = (-Math.random()*15) + "s";
+    f.style.setProperty("--dx", (Math.random()*60-30) + "px");
+    sn.appendChild(f);
+  }
+  document.body.appendChild(sn);
+}
 </script>
 </body>
 </html>
