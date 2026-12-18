@@ -712,12 +712,13 @@ render();
 /* Auto-scroll pelan sekali di awal supaya pengunjung langsung lihat daftar iPhone.
    Berhenti kalau pengunjung menyentuh layar / scroll sendiri. */
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return;
+  if (location.hash === "#cek-tiktok") return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   let batal = false;
   const stop = () => { batal = true; };
   ["touchstart", "wheel", "keydown", "mousedown"].forEach(e => addEventListener(e, stop, {passive:true, once:true}));
   setTimeout(() => {
-    if (batal || scrollY > 40) return;
+    if (batal || scrollY > 150) return;
     const kartu = document.querySelector("#list .card");
     if (!kartu) return;
     const tujuan = Math.min(kartu.getBoundingClientRect().top + scrollY - 110, document.documentElement.scrollHeight - innerHeight);
@@ -730,7 +731,7 @@ render();
       if (t < 1) requestAnimationFrame(langkah);
     };
     requestAnimationFrame(langkah);
-  }, 1500);
+  }, 1200);
 })();
 }
 
