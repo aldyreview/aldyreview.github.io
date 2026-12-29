@@ -182,22 +182,30 @@ footer p{margin:0 0 8px;max-width:60em}
 .card .buy{grid-column:1/-1;margin-top:8px}
 .card .ubah{grid-column:1/-1;margin:4px 0 0}
 
-/* ===== TEMA NATARU (hapus class nataru di tag body untuk mematikan) ===== */
-.nataru .xmas{display:flex}
-.xmas{display:none;align-items:center;justify-content:center;gap:8px;padding:9px 12px;background:linear-gradient(90deg,#b3001b,#d62839 50%,#0b6e4f);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;text-align:center;position:relative;overflow:hidden}
-.xmas::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);background-size:250% 100%;animation:xshine 4s ease-in-out infinite}
-.xmas span{animation:xbob 2.4s ease-in-out infinite;display:inline-block}
-.xmas span:last-child{animation-delay:1.2s}
-@keyframes xshine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
-@keyframes xbob{50%{transform:translateY(-2px) rotate(-6deg)}}
-.nataru header{background:radial-gradient(circle at 12% 0,rgba(214,40,57,.10),transparent 45%),radial-gradient(circle at 95% 10%,rgba(11,110,79,.12),transparent 45%),linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
-.nataru .av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #d62839}
-.nataru .chip[aria-pressed=true]{background:#b3001b;border-color:#b3001b;color:#fff}
-.nataru .infolink b{background:#0b6e4f}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-.snow i{position:absolute;top:-12px;color:#bcd7f0;text-shadow:0 0 3px rgba(0,0,0,.35);font-style:normal;animation:xfall linear infinite;opacity:.9}
-@keyframes xfall{to{transform:translate3d(var(--dx),105vh,0) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.snow{display:none}.xmas::after,.xmas span{animation:none}}
+/* ===== TEMA TAHUN BARU (hapus class newyear di tag body untuk mematikan) ===== */
+.newyear .nyband{display:flex}
+.nyband{display:none;align-items:center;justify-content:center;gap:8px;padding:9px 12px;background:linear-gradient(90deg,#e0a526,#ffe08a 50%,#e0a526);color:#2a1c00;font-size:14px;font-weight:800;letter-spacing:.01em;text-align:center;position:relative;overflow:hidden}
+.nyband::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);background-size:250% 100%;animation:nyshine 4s ease-in-out infinite}
+.nyband span{animation:nybob 2.4s ease-in-out infinite;display:inline-block}
+.nyband span:last-child{animation-delay:1.2s}
+@keyframes nyshine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@keyframes nybob{50%{transform:translateY(-2px) rotate(-6deg)}}
+.newyear header{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(255,200,80,.16),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+.newyear header .wrap{position:relative}
+.newyear .av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #f5c04a}
+.newyear .chip[aria-pressed=true]{background:#f5c04a;border-color:#f5c04a;color:#2a1c00}
+.newyear .chip[aria-pressed=true] span{color:inherit}
+.newyear .infolink b{background:#f5c04a;color:#2a1c00}
+/* kembang api di belakang foto */
+.fw{position:absolute;width:4px;height:4px;pointer-events:none;color:var(--c)}
+.fw i{position:absolute;inset:0;transform:rotate(calc(var(--n)*30deg))}
+.fw i::after{content:"";position:absolute;left:1px;bottom:0;width:2.5px;height:10px;border-radius:2px;background:currentColor;opacity:0;animation:nyfw 3.6s ease-out infinite;animation-delay:var(--d)}
+@keyframes nyfw{0%{transform:translateY(0) scaleY(.2);opacity:0}8%{opacity:1}45%{transform:translateY(-34px) scaleY(1);opacity:.9}65%,100%{transform:translateY(-42px) scaleY(.3);opacity:0}}
+/* konfeti */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:5px;height:9px;border-radius:1px;animation:nyfall linear infinite;opacity:.8}
+@keyframes nyfall{to{transform:translate3d(var(--dx),105vh,0) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti,.fw{display:none}.nyband::after,.nyband span{animation:none}}
 
 .toko{grid-column:1/-1;margin:12px 0 0}
 .toko .sh img{padding:0;object-fit:cover}
@@ -230,7 +238,7 @@ footer p{margin:0 0 8px;max-width:60em}
 .store{margin-top:18px}
 </style>
 </head>
-<body class="nataru">
+<body class="newyear">
 
 <div class="inapp" id="inapp" hidden>
  <div class="arrow" aria-hidden="true">
@@ -241,7 +249,7 @@ footer p{margin:0 0 8px;max-width:60em}
   <p class="is">supaya link Shopee dan Kitar langsung masuk ke aplikasinya.</p>
  </div>
 </div>
-<div class="xmas"><span>🎄</span>Selamat Natal &amp; Tahun Baru 2027<span>✨</span></div>
+<div class="nyband"><span>🎆</span>Selamat Tahun Baru 2027<span>🎉</span></div>
 <header>
  <div class="wrap">
   <div class="me">
@@ -770,19 +778,27 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
   if (c && c.offsetParent) c.replaceWith(c.cloneNode(true));
 }, 10000);
 
-// tema Nataru: salju turun
-if (document.body.classList.contains("nataru") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const sn = document.createElement("div"); sn.className = "snow"; sn.setAttribute("aria-hidden","true");
-  for (let k = 0; k < 18; k++) {
-    const f = document.createElement("i"); f.textContent = k % 3 ? "•" : "❄";
+// tema Tahun Baru: kembang api di header + konfeti turun
+if (document.body.classList.contains("newyear") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const head = document.querySelector("header");
+  [["14%", "38%", "#ffd76a", "0s"], ["86%", "32%", "#ff7ab8", "1.2s"], ["76%", "66%", "#7cc8ff", "2.4s"]].forEach(([x, y, c, d]) => {
+    const w = document.createElement("div"); w.className = "fw"; w.setAttribute("aria-hidden", "true");
+    w.style.cssText = `left:${x};top:${y};--c:${c};--d:${d}`;
+    w.innerHTML = Array.from({length: 12}, (_, n) => `<i style="--n:${n}"></i>`).join("");
+    head.prepend(w);
+  });
+  const cf = document.createElement("div"); cf.className = "confetti"; cf.setAttribute("aria-hidden", "true");
+  const warna = ["#ffd76a", "#f5c04a", "#ff7ab8", "#7cc8ff", "#ffffff"];
+  for (let k = 0; k < 16; k++) {
+    const f = document.createElement("i");
     f.style.left = (Math.random()*100) + "%";
-    f.style.fontSize = (6 + Math.random()*8) + "px";
-    f.style.animationDuration = (7 + Math.random()*8) + "s";
-    f.style.animationDelay = (-Math.random()*15) + "s";
+    f.style.background = warna[k % warna.length];
+    f.style.animationDuration = (8 + Math.random()*8) + "s";
+    f.style.animationDelay = (-Math.random()*16) + "s";
     f.style.setProperty("--dx", (Math.random()*60-30) + "px");
-    sn.appendChild(f);
+    cf.appendChild(f);
   }
-  document.body.appendChild(sn);
+  document.body.appendChild(cf);
 }
 </script>
 </body>
