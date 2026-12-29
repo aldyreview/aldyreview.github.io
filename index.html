@@ -36,8 +36,8 @@ button,input,select{font:inherit}
 .wrap{max-width:520px;margin:0 auto;padding-inline:12px}
 
 header{background:linear-gradient(180deg,light-dark(#fff,#1c1c1e),var(--bg));color:var(--ink);padding-block:22px 14px}
-.me{display:flex;gap:14px;align-items:center}
-.av{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
+.me{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.av{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
 .handle{margin:2px 0 0;color:var(--mute)}.handle a{color:var(--hero);text-decoration:none}
 .info{margin:16px 0 0;background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:4px 14px}
@@ -63,7 +63,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02e
 @media (prefers-reduced-motion:reduce){.arrow{animation:none}}
 .infolink{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin:0 0 10px;text-decoration:none;color:var(--ink,#1d1d1f);font-size:13.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}header .infolink{margin:14px 0 0}.infolink b{flex:none;background:var(--hero);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
 .follow{margin:6px 0 0;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mute)}
-.soc{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.soc{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;justify-content:center}
 .soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .soc svg{width:20px;height:20px}
 .lead{margin:12px 0 0;font-size:17px;color:var(--mute)}
