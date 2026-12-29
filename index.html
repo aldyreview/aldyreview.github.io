@@ -255,7 +255,7 @@ footer p{margin:0 0 8px;max-width:60em}
 .jas li::before{content:counter(j);width:28px;height:28px;border-radius:50%;background:var(--hero);color:#fff;font-weight:700;display:grid;place-items:center}
 .jas li b{display:block;color:var(--ink);font-size:15px}
 .jbiaya{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.jbiaya h2{margin:0}.jbiaya strong{font-size:18px}
+.jbiaya h2{margin:0}.jbiaya strong{font-size:20px}.jbiaya p{flex:1 0 100%;margin:0;font-size:14px;line-height:1.4;color:var(--mute)}
 .isi{border:1.5px dashed #ffd400;color:#ffe37a;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:600}
 .jcek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .jcek div{background:var(--bg);border-radius:12px;padding:10px 11px;font-size:13px;line-height:1.35;color:var(--mute)}
@@ -412,7 +412,8 @@ const VARIAN = [
 /* ===== Jastip: "" = belum diisi (tampil kotak putus-putus kuning) ===== */
 const JASTIP = {
  link: "",      // tujuan tombol, contoh "https://wa.me/6281234567890"
- biaya: "",     // contoh "Mulai Rp50.000"
+ biaya: "Rp150.000",
+ ongkir: "Belum termasuk ongkir. Ongkir disesuaikan dengan alamat kamu.",
 };
 
 const FOTO_11 = "img/p/023cb94082.jpg";   // foto iPhone 11 dari Aldy
@@ -729,7 +730,7 @@ function renderJastip(){
     <li><div><b>Kirim iPhone yang kamu mau</b>Tipe, varian, dan budget kamu.</div></li>
     <li><div><b>Aldy belikan dan cek</b>Setelah kamu setuju dengan total biayanya.</div></li>
     <li><div><b>iPhone dikirim ke kamu</b></div></li></ol></section>
-   <section class="jbiaya"><h2>Biaya jastip</h2>${JASTIP.biaya ? `<strong>${esc(JASTIP.biaya)}</strong>` : `<span class="isi">Belum diisi</span>`}</section>
+   <section class="jbiaya"><h2>Biaya jastip</h2>${JASTIP.biaya ? `<strong>${esc(JASTIP.biaya)}</strong>` : `<span class="isi">Belum diisi</span>`}${JASTIP.ongkir ? `<p>${esc(JASTIP.ongkir)}</p>` : ""}</section>
    <section><a class="btn sp" href="${isReal(JASTIP.link) ? esc(JASTIP.link) : "#"}" data-k="jastip" target="_blank" rel="noopener">Titip iPhone ke Aldy</a>${isReal(JASTIP.link) ? "" : `<p class="jket"><span class="isi">Tujuan tombol belum diisi</span></p>`}</section>
   </div>`;
 }
