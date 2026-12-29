@@ -430,7 +430,8 @@ const VARIAN = [
    Harga iPhone di tab Jastip otomatis diambil dari PRODUK dan TOKO_INTER (harga terendah tiap model). */
 const JASTIP = {
  wa: "6282288567418",             // nomor WhatsApp, awali 62, contoh "6281234567890". "" = belum diisi
- biaya: 150000,
+ // biaya jastip menurut harga iPhone
+ biaya: h => h < 5000000 ? [150000, "iPhone di bawah Rp5 juta"] : h <= 10000000 ? [200000, "iPhone Rp5 sampai 10 juta"] : [300000, "iPhone di atas Rp10 juta"],
  icloud: 50000,      // pembuatan akun iCloud (opsional)
  ongkir: "Belum termasuk ongkir, disesuaikan dengan alamat kamu.",
 };
@@ -778,9 +779,10 @@ function pilihJastip(){
   const warna = warnaModel(u.m);
   if (!warna.some(w => w[0] === jp.w)) jp.w = BEBAS;
   try { sessionStorage.setItem("jastip", JSON.stringify(jp)); } catch {}
-  const total = u.harga + JASTIP.biaya + (jp.ic ? JASTIP.icloud : 0), varian = jp.v === "inter" ? "iPhone Inter" : "Ex iBox / Bea Cukai";
+  const [biaya, tingkat] = JASTIP.biaya(u.harga);
+  const total = u.harga + biaya + (jp.ic ? JASTIP.icloud : 0), varian = jp.v === "inter" ? "iPhone Inter" : "Ex iBox / Bea Cukai";
   const pesan = ["Halo Aldy, aku mau jastip iPhone.", "", "Model: iPhone " + u.m, "Varian: " + varian, "Warna: " + jp.w, "Harga mulai: " + rp(u.harga) + (u.toko ? " (" + u.toko + ")" : ""),
-    "Biaya jastip: " + rp(JASTIP.biaya), jp.ic && "Pembuatan iCloud: " + rp(JASTIP.icloud), "Perkiraan total: " + rp(total) + " (belum ongkir)"].filter(x => x !== false).join("\n");
+    "Biaya jastip: " + rp(biaya), jp.ic && "Pembuatan iCloud: " + rp(JASTIP.icloud), "Perkiraan total: " + rp(total) + " (belum ongkir)"].filter(x => x !== false).join("\n");
   const btn = (k, val, isi, on) => `<button type="button" data-p="${k}" data-n="${esc(val)}" aria-pressed="${on}">${isi}</button>`;
   return `<h2>Pilih iPhone kamu</h2>
    <p class="jl">Varian</p><div class="jcep">${btn("v","exibox","Ex iBox / Bea Cukai",jp.v==="exibox")}${btn("v","inter","iPhone Inter",jp.v==="inter")}</div>
@@ -789,7 +791,7 @@ function pilihJastip(){
    <p class="jl">Warna</p><div class="jcep">${btn("w",BEBAS,BEBAS,jp.w===BEBAS)}${warna.map(([n, c]) => btn("w",n,`<i style="background:${c}"></i>${esc(n)}`,jp.w===n)).join("")}</div>
    <div class="jhit" aria-live="polite">
     <div><span>iPhone ${esc(u.m)}<small>${varian}, harga mulai</small></span><b>${rp(u.harga)}</b></div>
-    <div><span>Biaya jastip</span><b>${rp(JASTIP.biaya)}</b></div>
+    <div><span>Biaya jastip<small>${tingkat}</small></span><b>${rp(biaya)}</b></div>
     <label><input type="checkbox" id="jic"${jp.ic ? " checked" : ""}><span>Pembuatan iCloud <small>opsional</small></span><b>+${rp(JASTIP.icloud)}</b></label>
     <div class="jtot"><span>Perkiraan total</span><b>${rp(total)}</b></div>
    </div>
