@@ -259,6 +259,18 @@ footer p{margin:0 0 8px;max-width:60em}
 .jcep button[aria-pressed=true]{background:#f5c04a;border-color:#f5c04a;color:#2a1c00}
 .jcep button{display:inline-flex;align-items:center;gap:7px}
 .jcep i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.45);flex:none}
+.jl small{font-weight:400;color:var(--mute);font-size:13px}
+.jks{display:grid;gap:8px}
+.jk{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.3}
+.jk[aria-pressed=true]{border-color:#25d366;background:#10261f}
+.jk>img{width:76px;height:76px;border-radius:10px;object-fit:cover}
+.jki{display:grid;gap:1px}.jkt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.jkt img{width:20px;height:20px;border-radius:50%;object-fit:cover;background:#fff}
+.jkt em{font-style:normal;font-size:11px;font-weight:700;background:#0b6e4f;color:#fff;border-radius:999px;padding:1px 7px}
+.jkn{font-size:14px;font-weight:600}.jki b{font-size:16px}.jki small{font-size:12.5px;color:var(--mute)}.jki .st{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
+.jkc{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:transparent}
+.jk[aria-pressed=true] .jkc{background:#25d366;border-color:#25d366;color:#052e16}
+.jlagi{margin:8px 0 0;text-align:center}
 .jhit{margin-top:16px;background:var(--bg);border-radius:12px;padding:2px 12px;font-size:15px}
 .jhit>*{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 0;border-bottom:1px solid var(--line)}
 .jhit>:last-child{border:0}.jhit span{flex:1}.jhit b{white-space:nowrap}
@@ -758,39 +770,51 @@ function renderInter(){
   } else html += cocok.map(([x, t]) => cardInter(x, t)).join("");
   return html;
 }
-// harga terendah tiap model. Listing gabungan ("14 Pro / 14 Pro Max") dihitung untuk model pertama saja,
-// kecuali model kedua tidak punya listing sendiri.
+// semua produk tiap model, satu per toko, urut dari termurah. Listing gabungan ("14 Pro / 14 Pro Max") harganya
+// milik model pertama, jadi untuk model kedua ditaruh paling akhir (gab) dan tidak dihitung termurah.
+const TOKO_KITAR = {nama:"Kitar Store", logo:"img/p/9d562b8941.png", rating:"4.9"};
 function daftarJastip(v){
-  if (v === "exibox") return PRODUK.filter(p => p.exibox.link !== "" && p.exibox.harga).reverse().map(p => ({m:models(p)[0], harga:p.exibox.harga}));
+  if (v === "exibox") return PRODUK.filter(p => p.exibox.link !== "" && p.exibox.harga).reverse().map(p => ({m:models(p)[0], isi:[{x:{...p.exibox, nama:p.nama, foto:p.foto, total:true}, t:TOKO_KITAR, gab:false}]}));
   const semua = TOKO_INTER.flatMap(t => t.produk.filter(x => x.link !== "" && x.harga).map(x => ({x, t, ms:models(x)})));
-  return [...new Set(semua.flatMap(a => a.ms))].map(m => {
-    const utama = semua.filter(a => a.ms[0] === m), pakai = utama.length ? utama : semua.filter(a => a.ms.includes(m));
-    const k = pakai.reduce((a, b) => b.x.harga < a.x.harga ? b : a);
-    return {m, harga:k.x.harga, toko:k.t.nama};
-  }).sort((a, b) => parseInt(a.m) - parseInt(b.m) || urutModel(a.m) - urutModel(b.m));
+  return [...new Set(semua.flatMap(a => a.ms))].map(m => ({m, isi:semua.filter(a => a.ms.includes(m)).map(a => ({x:a.x, t:a.t, gab:a.ms[0] !== m})).sort((a, b) => a.gab - b.gab || a.x.harga - b.x.harga)}))
+    .sort((a, b) => parseInt(a.m) - parseInt(b.m) || urutModel(a.m) - urutModel(b.m));
+}
+function kartuJastip({x, t, gab}, on, murah){
+  const jual = x.terjual ? `${esc(x.terjual)} terjual${x.rating || x.total ? "" : "/bulan"}` : "";
+  return `<button type="button" class="jk" data-p="t" data-n="${esc(x.link)}" aria-pressed="${on}">
+    <img src="${esc(x.foto)}" alt="" loading="lazy" width="76" height="76">
+    <span class="jki"><span class="jkt"><img src="${esc(t.logo)}" alt="" width="20" height="20">${esc(t.nama)}${murah ? `<em>Termurah</em>` : ""}</span>
+     <span class="jkn">${esc(x.nama)}</span><b>${rp(x.harga)}</b>
+     <small>${x.rating ? STAR + esc(x.rating) + (jual ? " · " : "") : ""}${jual}${gab ? `${x.rating || jual ? "<br>" : ""}Harga untuk iPhone ${esc(models(x)[0])}` : ""}</small></span>
+    <span class="jkc" aria-hidden="true">✓</span></button>`;
 }
 const BEBAS = "Bebas warna";
-let jp = {v:"exibox", m:"", w:BEBAS, ic:false};   // pilihan pengunjung, disimpan supaya tidak hilang saat dimuat ulang
+let jp = {v:"exibox", m:"", t:"", w:BEBAS, ic:false, semua:false};   // pilihan pengunjung, disimpan supaya tidak hilang saat dimuat ulang
 try { jp = {...jp, ...JSON.parse(sessionStorage.getItem("jastip") || "{}")}; } catch {}
 function pilihJastip(){
   if (jp.v !== "inter") jp.v = "exibox";
   const daftar = daftarJastip(jp.v), u = daftar.find(x => x.m === jp.m) || daftar[0];
   jp.m = u.m;
+  const isi = u.isi, k = isi.find(a => a.x.link === jp.t) || isi[0], harga = k.x.harga;
+  jp.t = k.x.link;
+  const tampil = jp.semua || isi.indexOf(k) > 2 ? isi : isi.slice(0, 3);
   const warna = warnaModel(u.m);
   if (!warna.some(w => w[0] === jp.w)) jp.w = BEBAS;
   try { sessionStorage.setItem("jastip", JSON.stringify(jp)); } catch {}
-  const [biaya, tingkat] = JASTIP.biaya(u.harga);
-  const total = u.harga + biaya + (jp.ic ? JASTIP.icloud : 0), varian = jp.v === "inter" ? "iPhone Inter" : "Ex iBox / Bea Cukai";
-  const pesan = ["Halo Aldy, aku mau jastip iPhone.", "", "Model: iPhone " + u.m, "Varian: " + varian, "Warna: " + jp.w, "Harga mulai: " + rp(u.harga) + (u.toko ? " (" + u.toko + ")" : ""),
+  const [biaya, tingkat] = JASTIP.biaya(harga);
+  const total = harga + biaya + (jp.ic ? JASTIP.icloud : 0), varian = jp.v === "inter" ? "iPhone Inter" : "Ex iBox / Bea Cukai";
+  const pesan = ["Halo Aldy, aku mau jastip iPhone.", "", "Model: iPhone " + u.m, "Varian: " + varian, "Warna: " + jp.w, "Toko: " + k.t.nama, "Produk: " + k.x.link, (k.gab ? "Harga iPhone " + models(k.x)[0] + " (minta cek harga " + u.m + "): " : "Harga mulai: ") + rp(harga),
     "Biaya jastip: " + rp(biaya), jp.ic && "Pembuatan iCloud: " + rp(JASTIP.icloud), "Perkiraan total: " + rp(total) + " (belum ongkir)"].filter(x => x !== false).join("\n");
   const btn = (k, val, isi, on) => `<button type="button" data-p="${k}" data-n="${esc(val)}" aria-pressed="${on}">${isi}</button>`;
   return `<h2>Pilih iPhone kamu</h2>
    <p class="jl">Varian</p><div class="jcep">${btn("v","exibox","Ex iBox / Bea Cukai",jp.v==="exibox")}${btn("v","inter","iPhone Inter",jp.v==="inter")}</div>
    <label class="jl" for="jmodel">Model</label>
    <select id="jmodel">${daftar.map(x => `<option value="${esc(x.m)}"${x === u ? " selected" : ""}>iPhone ${esc(x.m)}</option>`).join("")}</select>
+   <p class="jl">${isi.length > 1 ? `Pilih toko <small>(${isi.length} toko)</small>` : "Toko"}</p><div class="jks">${tampil.map(a => kartuJastip(a, a === k, isi.length > 1 && a === isi[0] && !a.gab)).join("")}</div>
+   ${tampil.length < isi.length ? `<button type="button" class="cmp jlagi" data-p="semua" data-n="1">Lihat ${isi.length - tampil.length} toko lain</button>` : ""}
    <p class="jl">Warna</p><div class="jcep">${btn("w",BEBAS,BEBAS,jp.w===BEBAS)}${warna.map(([n, c]) => btn("w",n,`<i style="background:${c}"></i>${esc(n)}`,jp.w===n)).join("")}</div>
    <div class="jhit" aria-live="polite">
-    <div><span>iPhone ${esc(u.m)}<small>${varian}, harga mulai</small></span><b>${rp(u.harga)}</b></div>
+    <div><span>iPhone ${esc(u.m)}<small>${varian} di ${esc(k.t.nama)}, ${k.gab ? `ini harga iPhone ${esc(models(k.x)[0])}. Harga ${esc(u.m)} dikonfirmasi Aldy` : "harga mulai"}</small></span><b>${rp(harga)}</b></div>
     <div><span>Biaya jastip<small>${tingkat}</small></span><b>${rp(biaya)}</b></div>
     <label><input type="checkbox" id="jic"${jp.ic ? " checked" : ""}><span>Pembuatan iCloud <small>opsional</small></span><b>+${rp(JASTIP.icloud)}</b></label>
     <div class="jtot"><span>Perkiraan total</span><b>${rp(total)}</b></div>
@@ -800,7 +824,8 @@ function pilihJastip(){
    ${JASTIP.wa ? "" : `<p class="jket" style="text-align:center"><span class="isi">Nomor WhatsApp belum diisi</span></p>`}`;
 }
 function ubahJastip(k, n){
-  jp[k] = n; $("jpilih").innerHTML = pilihJastip();
+  jp[k] = n; if (k === "m" || k === "v") { jp.t = ""; jp.semua = false; }
+  $("jpilih").innerHTML = pilihJastip();
   (k === "m" ? $("jmodel") : k === "ic" ? $("jic") : [...document.querySelectorAll("#jpilih [data-p]")].find(b => b.dataset.p === k && b.dataset.n === n))?.focus({preventScroll:true});
 }
 function renderJastip(){
@@ -814,7 +839,7 @@ function renderJastip(){
     <div class="lebar"><b>Cek 3uTools</b>Data unit dicek lewat aplikasi 3uTools</div></div>
     <ul class="jcat"><li>Pengecekan dilakukan <b>tanpa bongkar unit</b>.</li><li>Garansi unit <b>mengikuti toko</b> tempat iPhone dibeli.</li></ul></section>
    <section><h2>Cara jastip</h2><ol>
-    <li><div><b>Pilih iPhone di atas</b>Lalu kirim pilihanmu ke Aldy.</div></li>
+    <li><div><b>Pilih iPhone dan toko di atas</b>Lalu kirim pilihanmu ke Aldy.</div></li>
     <li><div><b>Aldy belikan dan cek</b>Setelah kamu setuju dengan total biayanya.</div></li>
     <li><div><b>iPhone dikirim ke kamu</b></div></li></ol></section>
   </div>`;
