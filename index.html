@@ -254,9 +254,21 @@ footer p{margin:0 0 8px;max-width:60em}
 .jas li{counter-increment:j;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.4;color:var(--mute)}
 .jas li::before{content:counter(j);width:28px;height:28px;border-radius:50%;background:var(--hero);color:#fff;font-weight:700;display:grid;place-items:center}
 .jas li b{display:block;color:var(--ink);font-size:15px}
-.jbiaya{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.jbiaya h2{margin:0}.jbiaya strong{font-size:20px}.jtam{flex:1 0 100%;display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}.jtam small{font-size:13px;color:var(--mute)}.jtam b{white-space:nowrap}.jbiaya p{flex:1 0 100%;margin:0;font-size:14px;line-height:1.4;color:var(--mute)}
+.jas .jl{display:block;margin:14px 0 7px;font-size:14px;font-weight:600}
+.jas select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;font-weight:600}
+.jcep button[aria-pressed=true]{background:#f5c04a;border-color:#f5c04a;color:#2a1c00}
+.jcep button{display:inline-flex;align-items:center;gap:7px}
+.jcep i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.45);flex:none}
+.jhit{margin-top:16px;background:var(--bg);border-radius:12px;padding:2px 12px;font-size:15px}
+.jhit>*{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 0;border-bottom:1px solid var(--line)}
+.jhit>:last-child{border:0}.jhit span{flex:1}.jhit b{white-space:nowrap}
+.jhit small{display:block;font-size:13px;color:var(--mute)}.jhit label{cursor:pointer}
+.jhit input{width:22px;height:22px;margin:0;flex:none;accent-color:#f5c04a}
+.jtot span{font-weight:700}.jtot b{font-size:21px;color:#f5c04a}
+.jas .jket{text-align:left}#jpilih .btn{margin-top:12px}
 .isi{border:1.5px dashed #ffd400;color:#ffe37a;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:600}
+.jcep{display:flex;flex-wrap:wrap;gap:6px}
+.jcep button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:40px;padding:0 13px;font-size:14px;font-weight:600;cursor:pointer}
 .jcek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .jcek div{background:var(--bg);border-radius:12px;padding:10px 11px;font-size:13px;line-height:1.35;color:var(--mute)}
 .jcek .lebar{grid-column:1/-1}
@@ -411,13 +423,32 @@ const VARIAN = [
  {id:"jastip",   nama:"🛍️ Jastip", kitar:false},
 ];
 
-/* ===== Jastip: "" = belum diisi (tampil kotak putus-putus kuning) ===== */
+/* ===== Jastip =====
+   Harga iPhone di tab Jastip otomatis diambil dari PRODUK dan TOKO_INTER (harga terendah tiap model). */
 const JASTIP = {
- link: "",      // tujuan tombol, contoh "https://wa.me/6281234567890"
- biaya: "Rp150.000",
- tambahan: [["Pembuatan iCloud", "opsional", "+Rp50.000"]],   // [nama, keterangan, harga]
- ongkir: "Belum termasuk ongkir. Ongkir disesuaikan dengan alamat kamu.",
+ wa: "",             // nomor WhatsApp, awali 62, contoh "6281234567890". "" = belum diisi
+ biaya: 150000,
+ icloud: 50000,      // pembuatan akun iCloud (opsional)
+ ongkir: "Belum termasuk ongkir, disesuaikan dengan alamat kamu.",
 };
+// warna resmi Apple tiap model: [nama, kode warna]
+const W = {hitam:["Hitam","#2b2b2e"], putih:["Putih","#f4f4f2"], merah:["Merah","#c8102e"], mid:["Midnight","#232a33"], star:["Starlight","#f3ece0"], silver:["Silver","#e3e4e5"], gold:["Gold","#f3dcc0"], graph:["Graphite","#54524f"]};
+const WARNA = {
+ "11":[W.hitam,W.putih,["Hijau","#aee1cd"],["Kuning","#ffe681"],["Ungu","#d1cdda"],W.merah],
+ "11 Pro":[["Space Gray","#535150"],W.silver,W.gold,["Midnight Green","#4e5851"]],
+ "12":[W.hitam,W.putih,["Biru","#023b63"],["Hijau","#d8efd5"],["Ungu","#b7afe6"],W.merah],
+ "12 Pro":[W.graph,W.silver,W.gold,["Pacific Blue","#2d4e5c"]],
+ "13":[W.mid,W.star,["Biru","#276787"],["Pink","#fbe2dd"],["Hijau","#394c38"],W.merah],
+ "13 Pro":[W.graph,W.silver,W.gold,["Sierra Blue","#a7c1d9"],["Alpine Green","#576856"]],
+ "14":[W.mid,W.star,["Biru","#a0b4c7"],["Ungu","#e6ddeb"],["Kuning","#f9e479"],W.merah],
+ "14 Pro":[["Space Black","#403e3d"],W.silver,W.gold,["Deep Purple","#594f63"]],
+ "15":[W.hitam,["Biru","#d4e4ed"],["Hijau","#cad4c5"],["Kuning","#ede6c8"],["Pink","#e3c8ca"]],
+ "15 Pro":[["Natural Titanium","#bab4a9"],["Blue Titanium","#2f4452"],["White Titanium","#f2f1ed"],["Black Titanium","#3c3c3d"]],
+ "16":[W.hitam,W.putih,["Pink","#f2adda"],["Teal","#b0d4d2"],["Ultramarine","#9aadf6"]],
+ "16e":[W.hitam,W.putih],
+ "16 Pro":[["Desert Titanium","#bfa48f"],["Natural Titanium","#c2bcb2"],["White Titanium","#f2f1ed"],["Black Titanium","#3c3c3d"]],
+};
+const warnaModel = m => WARNA[m] || WARNA[m.replace(/ (Max|Plus|mini)$/, "")] || [];
 
 const FOTO_11 = "img/p/023cb94082.jpg";   // foto iPhone 11 dari Aldy
 const FOTO_15 = "img/p/f79850946a.jpg";   // foto iPhone 15 dari Aldy
@@ -722,21 +753,64 @@ function renderInter(){
   } else html += cocok.map(([x, t]) => cardInter(x, t)).join("");
   return html;
 }
+// harga terendah tiap model. Listing gabungan ("14 Pro / 14 Pro Max") dihitung untuk model pertama saja,
+// kecuali model kedua tidak punya listing sendiri.
+function daftarJastip(v){
+  if (v === "exibox") return PRODUK.filter(p => p.exibox.link !== "" && p.exibox.harga).reverse().map(p => ({m:models(p)[0], harga:p.exibox.harga}));
+  const semua = TOKO_INTER.flatMap(t => t.produk.filter(x => x.link !== "" && x.harga).map(x => ({x, t, ms:models(x)})));
+  return [...new Set(semua.flatMap(a => a.ms))].map(m => {
+    const utama = semua.filter(a => a.ms[0] === m), pakai = utama.length ? utama : semua.filter(a => a.ms.includes(m));
+    const k = pakai.reduce((a, b) => b.x.harga < a.x.harga ? b : a);
+    return {m, harga:k.x.harga, toko:k.t.nama};
+  }).sort((a, b) => parseInt(a.m) - parseInt(b.m) || urutModel(a.m) - urutModel(b.m));
+}
+const BEBAS = "Bebas warna";
+let jp = {v:"exibox", m:"", w:BEBAS, ic:false};   // pilihan pengunjung, disimpan supaya tidak hilang saat dimuat ulang
+try { jp = {...jp, ...JSON.parse(sessionStorage.getItem("jastip") || "{}")}; } catch {}
+function pilihJastip(){
+  if (jp.v !== "inter") jp.v = "exibox";
+  const daftar = daftarJastip(jp.v), u = daftar.find(x => x.m === jp.m) || daftar[0];
+  jp.m = u.m;
+  const warna = warnaModel(u.m);
+  if (!warna.some(w => w[0] === jp.w)) jp.w = BEBAS;
+  try { sessionStorage.setItem("jastip", JSON.stringify(jp)); } catch {}
+  const total = u.harga + JASTIP.biaya + (jp.ic ? JASTIP.icloud : 0), varian = jp.v === "inter" ? "iPhone Inter" : "Ex iBox / Bea Cukai";
+  const pesan = ["Halo Aldy, aku mau jastip iPhone.", "", "Model: iPhone " + u.m, "Varian: " + varian, "Warna: " + jp.w, "Harga mulai: " + rp(u.harga) + (u.toko ? " (" + u.toko + ")" : ""),
+    "Biaya jastip: " + rp(JASTIP.biaya), jp.ic && "Pembuatan iCloud: " + rp(JASTIP.icloud), "Perkiraan total: " + rp(total) + " (belum ongkir)"].filter(x => x !== false).join("\n");
+  const btn = (k, val, isi, on) => `<button type="button" data-p="${k}" data-n="${esc(val)}" aria-pressed="${on}">${isi}</button>`;
+  return `<h2>Pilih iPhone kamu</h2>
+   <p class="jl">Varian</p><div class="jcep">${btn("v","exibox","Ex iBox / Bea Cukai",jp.v==="exibox")}${btn("v","inter","iPhone Inter",jp.v==="inter")}</div>
+   <label class="jl" for="jmodel">Model</label>
+   <select id="jmodel">${daftar.map(x => `<option value="${esc(x.m)}"${x === u ? " selected" : ""}>iPhone ${esc(x.m)}</option>`).join("")}</select>
+   <p class="jl">Warna</p><div class="jcep">${btn("w",BEBAS,BEBAS,jp.w===BEBAS)}${warna.map(([n, c]) => btn("w",n,`<i style="background:${c}"></i>${esc(n)}`,jp.w===n)).join("")}</div>
+   <div class="jhit" aria-live="polite">
+    <div><span>iPhone ${esc(u.m)}<small>${varian}, harga mulai</small></span><b>${rp(u.harga)}</b></div>
+    <div><span>Biaya jastip</span><b>${rp(JASTIP.biaya)}</b></div>
+    <label><input type="checkbox" id="jic"${jp.ic ? " checked" : ""}><span>Pembuatan iCloud <small>opsional</small></span><b>+${rp(JASTIP.icloud)}</b></label>
+    <div class="jtot"><span>Perkiraan total</span><b>${rp(total)}</b></div>
+   </div>
+   <p class="jket">${esc(JASTIP.ongkir)} Harga akhir mengikuti kapasitas, warna, dan stok, nanti dikonfirmasi Aldy.</p>
+   <a class="btn sp" href="${JASTIP.wa ? "https://wa.me/" + esc(JASTIP.wa) + "?text=" + encodeURIComponent(pesan) : "#"}" data-k="jastip" target="_blank" rel="noopener">Titip iPhone ini ke Aldy</a>
+   ${JASTIP.wa ? "" : `<p class="jket" style="text-align:center"><span class="isi">Nomor WhatsApp belum diisi</span></p>`}`;
+}
+function ubahJastip(k, n){
+  jp[k] = n; $("jpilih").innerHTML = pilihJastip();
+  (k === "m" ? $("jmodel") : k === "ic" ? $("jic") : [...document.querySelectorAll("#jpilih [data-p]")].find(b => b.dataset.p === k && b.dataset.n === n))?.focus({preventScroll:true});
+}
 function renderJastip(){
   return `<div class="jas">
    <section class="jhero"><div><h2>Beli iPhone tanpa was-was.</h2><p>Titip ke Aldy. Aldy belikan iPhone-nya dan cek dulu sebelum sampai ke kamu.</p></div>
     <svg viewBox="0 0 104 116" aria-hidden="true"><path d="M34 40V28a18 18 0 0 1 36 0v12" fill="none" stroke="#ffe08a" stroke-width="6" stroke-linecap="round"/><path d="M14 36h76l8 68a8 8 0 0 1-8 9H14a8 8 0 0 1-8-9z" fill="#f5c04a"/><path d="M14 36h76l1.500 13H12.500z" fill="#e0a526"/><rect x="36" y="56" width="32" height="48" rx="7" fill="#1b1464"/><rect x="40" y="60" width="15" height="17" rx="5" fill="#3a34a0"/><circle cx="45" cy="65" r="2.600" fill="#fff"/><circle cx="45" cy="72" r="2.600" fill="#fff"/><circle cx="51" cy="68.500" r="2.600" fill="#fff"/></svg></section>
+   <section id="jpilih">${pilihJastip()}</section>
    <section><h2>Yang Aldy cek</h2><div class="jcek">
     <div><b>IMEI</b>Statusnya sesuai varian yang kamu pilih</div><div><b>Battery health</b>Kondisi baterai</div>
     <div><b>iCloud</b>Akun pemilik lama sudah keluar</div><div><b>Fisik dan fungsi</b>Bodi, layar, kamera, dan tombol</div>
     <div class="lebar"><b>Cek 3uTools</b>Data unit dicek lewat aplikasi 3uTools</div></div>
     <ul class="jcat"><li>Pengecekan dilakukan <b>tanpa bongkar unit</b>.</li><li>Garansi unit <b>mengikuti toko</b> tempat iPhone dibeli.</li></ul></section>
    <section><h2>Cara jastip</h2><ol>
-    <li><div><b>Kirim iPhone yang kamu mau</b>Tipe, varian, dan budget kamu.</div></li>
+    <li><div><b>Pilih iPhone di atas</b>Lalu kirim pilihanmu ke Aldy.</div></li>
     <li><div><b>Aldy belikan dan cek</b>Setelah kamu setuju dengan total biayanya.</div></li>
     <li><div><b>iPhone dikirim ke kamu</b></div></li></ol></section>
-   <section class="jbiaya"><h2>Biaya jastip</h2>${JASTIP.biaya ? `<strong>${esc(JASTIP.biaya)}</strong>` : `<span class="isi">Belum diisi</span>`}${JASTIP.tambahan.map(([n, k, h]) => `<div class="jtam"><span>${esc(n)} <small>(${esc(k)})</small></span><b>${esc(h)}</b></div>`).join("")}${JASTIP.ongkir ? `<p>${esc(JASTIP.ongkir)}</p>` : ""}</section>
-   <section><a class="btn sp" href="${isReal(JASTIP.link) ? esc(JASTIP.link) : "#"}" data-k="jastip" target="_blank" rel="noopener">Titip iPhone ke Aldy</a>${isReal(JASTIP.link) ? "" : `<p class="jket"><span class="isi">Tujuan tombol belum diisi</span></p>`}</section>
   </div>`;
 }
 const slug = n => n.toLowerCase().replace(/^iphone\s*/, "").replace(/\s+/g, "-");
@@ -785,10 +859,11 @@ if (inapp) {
 }
 
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { vid = b.dataset.v; render(); } });
-$("list").addEventListener("click", e => { const c = e.target.closest(".cmp"); if (c) { modelPilih = c.dataset.m; render(); $("list").scrollIntoView({behavior:"smooth"}); return; } const b = e.target.closest(".jf button"); if (!b) return; if (b.dataset.s) { seriPilih = +b.dataset.s; modelPilih = "Semua"; } else if (b.dataset.m) modelPilih = b.dataset.m; else jenisPilih = b.dataset.j; render(); });
+$("list").addEventListener("change", e => { if (e.target.id === "jmodel") ubahJastip("m", e.target.value); else if (e.target.id === "jic") ubahJastip("ic", e.target.checked); });
+$("list").addEventListener("click", e => { const p = e.target.closest("[data-p]"); if (p) { ubahJastip(p.dataset.p, p.dataset.n); return; }  const c = e.target.closest(".cmp"); if (c) { modelPilih = c.dataset.m; render(); $("list").scrollIntoView({behavior:"smooth"}); return; } const b = e.target.closest(".jf button"); if (!b) return; if (b.dataset.s) { seriPilih = +b.dataset.s; modelPilih = "Semua"; } else if (b.dataset.m) modelPilih = b.dataset.m; else jenisPilih = b.dataset.j; render(); });
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href='#']");
-  if (a && (a.dataset.k)) { e.preventDefault(); toast(a.dataset.k === "jastip" ? "Tujuan tombol jastip belum diisi." : a.dataset.k === "sosmed" ? "Link akun ini belum diisi." : "Link masih contoh, nanti diganti link afiliasi asli."); }
+  if (a && (a.dataset.k)) { e.preventDefault(); toast(a.dataset.k === "jastip" ? "Nomor WhatsApp Aldy belum diisi." : a.dataset.k === "sosmed" ? "Link akun ini belum diisi." : "Link masih contoh, nanti diganti link afiliasi asli."); }
 });
 addEventListener("claude:export", e => e.detail.setRows("#list", PRODUK.flatMap(p => VARIAN.filter(v => p[v.id]).map(v => ({Produk:p.nama, Varian:v.nama, Harga:p[v.id].harga ? rp(p[v.id].harga) : "", Shopee:p[v.id].link, Kitar:v.kitar ? KITAR_APP : ""})))));
 
